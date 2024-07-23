@@ -17,6 +17,7 @@ struct HomeView: View {
     @State private var showingPopular = false
     @State private var showingSearch = false
     @State private var showingRandomFlowerPicker = false
+    @State private var showingFlowerCareTips = false
 
     var body: some View {
         NavigationView {
@@ -105,7 +106,7 @@ struct HomeView: View {
                         CustomCardView(
                             title: "თაიგულის მოვლის ხრიკები",
                             imageName: "FlowerCareTips",
-                            destination: AnyView(CareTipsView())
+                            destination: AnyView(FlowerCareTipsViewControllerRepresentable())
                         )
                         CustomCardView(
                             title: "თაიგულის ამომრჩევი",
@@ -116,6 +117,7 @@ struct HomeView: View {
                     .padding(.horizontal)
                     .padding(.vertical, 25)
 
+           
                     SectionHeaderView(title: "მაღაზიები") {
                         selectedIndex = 3
                     }
@@ -162,6 +164,7 @@ struct HomeView_Previews: PreviewProvider {
         MainTabView()
     }
 }
+
 
 
 

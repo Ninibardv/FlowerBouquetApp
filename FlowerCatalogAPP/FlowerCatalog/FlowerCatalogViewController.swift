@@ -12,8 +12,8 @@ final class FlowerCatalogViewController: UIViewController {
     private var flowers: [Flower] = []
     private let collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: 180, height: 240)
-        layout.minimumLineSpacing = 30
+        layout.itemSize = CGSize(width: (UIScreen.main.bounds.width - 60) / 2, height: 260)
+        layout.minimumLineSpacing = 20
         layout.minimumInteritemSpacing = 20
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
         collectionView.translatesAutoresizingMaskIntoConstraints = false
@@ -31,6 +31,8 @@ final class FlowerCatalogViewController: UIViewController {
         fetchData()
     }
 
+    // MARK: - Setup UI
+
     private func setupUI() {
         let titleLabel = UILabel()
         titleLabel.text = "ყვავილების კატალოგი"
@@ -43,16 +45,18 @@ final class FlowerCatalogViewController: UIViewController {
         view.addSubview(collectionView)
         
         NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -15),
+            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
             titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             titleLabel.heightAnchor.constraint(equalToConstant: 30),
             
-            collectionView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 40),
+            collectionView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 20),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
+
+    // MARK: - Fetch Data
 
     private func fetchData() {
         NetworkService.shared.getData(urlString: "https://mocki.io/v1/58abc14f-3022-4d56-8b41-656c5104c21f") { [weak self] (result: Result<[Flower], Error>) in
@@ -68,6 +72,8 @@ final class FlowerCatalogViewController: UIViewController {
         }
     }
 }
+
+// MARK: - UICollectionViewDataSource, UICollectionViewDelegate
 
 extension FlowerCatalogViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {

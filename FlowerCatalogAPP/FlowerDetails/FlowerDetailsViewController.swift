@@ -53,9 +53,16 @@ final class FlowerDetailsViewController: UIViewController {
         let label = UILabel()
         label.font = UIFont.systemFont(ofSize: 16)
         label.textColor = .gray
-        label.numberOfLines = 0
+        label.numberOfLines = 5
         label.translatesAutoresizingMaskIntoConstraints = false
         return label
+    }()
+
+    private let seeMoreButton: UIButton = {
+        let button = UIButton(type: .system)
+        button.setTitle("See More", for: .normal)
+        button.translatesAutoresizingMaskIntoConstraints = false
+        return button
     }()
 
     private let cardView: UIView = {
@@ -126,11 +133,14 @@ final class FlowerDetailsViewController: UIViewController {
         return label
     }()
 
+    private var isExpanded = false
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         setupUI()
         configure()
+        navigationItem.hidesBackButton = false
     }
 
     private func setupUI() {
@@ -139,6 +149,7 @@ final class FlowerDetailsViewController: UIViewController {
         contentView.addSubview(imageView)
         contentView.addSubview(nameLabel)
         contentView.addSubview(detailsLabel)
+        contentView.addSubview(seeMoreButton)
         contentView.addSubview(cardView)
         cardView.addSubview(colorIcon)
         cardView.addSubview(colorLabel)
@@ -174,7 +185,10 @@ final class FlowerDetailsViewController: UIViewController {
             detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
 
-            cardView.topAnchor.constraint(equalTo: detailsLabel.bottomAnchor, constant: 20),
+            seeMoreButton.topAnchor.constraint(equalTo: detailsLabel.bottomAnchor, constant: 10),
+            seeMoreButton.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
+
+            cardView.topAnchor.constraint(equalTo: seeMoreButton.bottomAnchor, constant: 20),
             cardView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
             cardView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
             cardView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -20),
@@ -216,6 +230,26 @@ final class FlowerDetailsViewController: UIViewController {
             lifespanLabel.trailingAnchor.constraint(equalTo: cardView.trailingAnchor, constant: -20),
             lifespanLabel.bottomAnchor.constraint(equalTo: cardView.bottomAnchor, constant: -20)
         ])
+
+        seeMoreButton.addAction(UIAction { [weak self] _ in
+            self?.toggleSeeMore()
+        }, for: .touchUpInside)
+
+        if navigationController?.viewControllers.count == 1 {
+            let backButton = UIButton(type: .system)
+            backButton.setTitle("Back", for: .normal)
+            backButton.setTitleColor(.systemPink, for: .normal)
+            backButton.translatesAutoresizingMaskIntoConstraints = false
+            backButton.addAction(UIAction { [weak self] _ in
+                self?.navigationController?.popViewController(animated: true)
+            }, for: .touchUpInside)
+            
+            view.addSubview(backButton)
+            NSLayoutConstraint.activate([
+                backButton.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
+                backButton.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 10)
+            ])
+        }
     }
 
     private func configure() {
@@ -238,4 +272,12 @@ final class FlowerDetailsViewController: UIViewController {
             imageView.image = UIImage(systemName: "photo")
         }
     }
+
+    private func toggleSeeMore() {
+        isExpanded.toggle()
+        detailsLabel.numberOfLines = isExpanded ? 0 : 5
+        seeMoreButton.setTitle(isExpanded ? "See Less" : "See More", for: .normal)
+    }
 }
+
+

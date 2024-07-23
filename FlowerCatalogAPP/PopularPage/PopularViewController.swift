@@ -6,10 +6,11 @@
 //
 
 import UIKit
-import SimpleNetworking
+import Combine
 
 final class PopularViewController: UIViewController {
-    private var flowers: [Flower] = []
+    private var viewModel = FlowerViewModel()
+    private var cancellables = Set<AnyCancellable>()
     private let collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
         layout.itemSize = CGSize(width: 180, height: 240)
@@ -28,8 +29,10 @@ final class PopularViewController: UIViewController {
         collectionView.delegate = self
         collectionView.register(PopularPageCell.self, forCellWithReuseIdentifier: PopularPageCell.reuseIdentifier)
         setupUI()
-        fetchData()
+        setupBindings()
     }
+
+    // MARK: - Setup UI
 
     private func setupUI() {
         let titleLabel = UILabel()
@@ -54,39 +57,41 @@ final class PopularViewController: UIViewController {
         ])
     }
 
-    private func fetchData() {
-        NetworkService.shared.getData(urlString: "https://mocki.io/v1/58abc14f-3022-4d56-8b41-656c5104c21f") { [weak self] (result: Result<[Flower], Error>) in
-            switch result {
-            case .success(let modelData):
-                DispatchQueue.main.async {
-                    self?.flowers = modelData
-                    self?.collectionView.reloadData()
-                }
-            case .failure(let error):
-                print(error)
+    // MARK: - Setup Bindings
+
+    private func setupBindings() {
+        viewModel.$popularFlowers
+            .receive(on: DispatchQueue.main)
+            .sink { [weak self] _ in
+                self?.collectionView.reloadData()
             }
-        }
+            .store(in: &cancellables)
     }
 }
 
+// MARK: - UICollectionViewDataSource, UICollectionViewDelegate
+
 extension PopularViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
-        return flowers.count
+        return viewModel.popularFlowers.count
     }
 
     func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PopularPageCell.reuseIdentifier, for: indexPath) as! PopularPageCell
-        let flower = flowers[indexPath.item]
+        let flower = viewModel.popularFlowers[indexPath.item]
         cell.configure(with: flower)
         return cell
     }
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
-        let flower = flowers[indexPath.item]
+        let flower = viewModel.popularFlowers[indexPath.item]
         let detailsVC = FlowerDetailsViewController(flower: flower)
         navigationController?.pushViewController(detailsVC, animated: true)
     }
 }
+
+
+
 
 
 

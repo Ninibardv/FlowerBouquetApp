@@ -8,14 +8,25 @@
 import UIKit
 import SimpleNetworking
 
-final class SearchViewController: UIViewController, UISearchBarDelegate, UITableViewDelegate, UITableViewDataSource {
+final class SearchViewController: UIViewController, UISearchBarDelegate, UICollectionViewDelegate, UICollectionViewDataSource {
     private var flowers: [Flower] = []
     private var filteredFlowers: [Flower] = []
+
+    private let titleLabel: UILabel = {
+        let label = UILabel()
+        label.text = "ძიება"
+        label.font = UIFont.boldSystemFont(ofSize: 24)
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textAlignment = .center
+        label.textColor = .black
+        return label
+    }()
     
     private let searchBar: UISearchBar = {
         let searchBar = UISearchBar()
         searchBar.placeholder = "მოძებნე ყვავილები"
         searchBar.searchTextField.font = UIFont.systemFont(ofSize: 18, weight: .bold)
+        searchBar.searchBarStyle = .minimal
         searchBar.translatesAutoresizingMaskIntoConstraints = false
         return searchBar
     }()
@@ -28,19 +39,25 @@ final class SearchViewController: UIViewController, UISearchBarDelegate, UITable
         return button
     }()
     
-    private let tableView: UITableView = {
-        let tableView = UITableView()
-        tableView.translatesAutoresizingMaskIntoConstraints = false
-        return tableView
+    private let collectionView: UICollectionView = {
+        let layout = UICollectionViewFlowLayout()
+        layout.sectionInset = UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
+        layout.itemSize = CGSize(width: 180, height: 240)
+        layout.minimumLineSpacing = 20
+        layout.minimumInteritemSpacing = 10
+        let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
+        collectionView.translatesAutoresizingMaskIntoConstraints = false
+        collectionView.register(FlowerCardCell.self, forCellWithReuseIdentifier: FlowerCardCell.reuseIdentifier)
+        collectionView.backgroundColor = .white
+        return collectionView
     }()
     
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         searchBar.delegate = self
-        tableView.delegate = self
-        tableView.dataSource = self
-        tableView.register(UITableViewCell.self, forCellReuseIdentifier: "cell")
+        collectionView.delegate = self
+        collectionView.dataSource = self
         filterButton.addAction(UIAction { [weak self] _ in
             self?.filterButtonTapped()
         }, for: .touchUpInside)
@@ -49,25 +66,29 @@ final class SearchViewController: UIViewController, UISearchBarDelegate, UITable
     }
     
     private func setupUI() {
+        view.addSubview(titleLabel)
         view.addSubview(searchBar)
         view.addSubview(filterButton)
-        view.addSubview(tableView)
+        view.addSubview(collectionView)
         
         NSLayoutConstraint.activate([
-            searchBar.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
+            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -50),
+            titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
+            
+            searchBar.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 40),
             searchBar.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            searchBar.trailingAnchor.constraint(equalTo: filterButton.leadingAnchor, constant: 1),
+            searchBar.trailingAnchor.constraint(equalTo: filterButton.leadingAnchor, constant: -10),
             searchBar.heightAnchor.constraint(equalToConstant: 50),
             
             filterButton.centerYAnchor.constraint(equalTo: searchBar.centerYAnchor),
             filterButton.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
-            filterButton.widthAnchor.constraint(equalToConstant: 30),
-            filterButton.heightAnchor.constraint(equalToConstant: 30),
+            filterButton.widthAnchor.constraint(equalToConstant: 35),
+            filterButton.heightAnchor.constraint(equalToConstant: 35),
             
-            tableView.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 10),
-            tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            tableView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+            collectionView.topAnchor.constraint(equalTo: searchBar.bottomAnchor, constant: 20),
+            collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
     
@@ -78,7 +99,6 @@ final class SearchViewController: UIViewController, UISearchBarDelegate, UITable
                 DispatchQueue.main.async {
                     self?.flowers = modelData
                     self?.filteredFlowers = modelData
-                    self?.tableView.reloadData()
                 }
             case .failure(let error):
                 print(error)
@@ -90,33 +110,55 @@ final class SearchViewController: UIViewController, UISearchBarDelegate, UITable
         if searchText.isEmpty {
             filteredFlowers = flowers
         } else {
-            filteredFlowers = flowers.filter { $0.name.lowercased().contains(searchText.lowercased()) }
+            filteredFlowers = flowers.filter {
+                $0.name.lowercased().contains(searchText.lowercased()) ||
+                $0.details.lowercased().contains(searchText.lowercased())
+            }
         }
-        tableView.reloadData()
+        collectionView.reloadData()
     }
     
-    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+    func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return filteredFlowers.count
     }
     
-    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
-        let cell = tableView.dequeueReusableCell(withIdentifier: "cell", for: indexPath)
-        let flower = filteredFlowers[indexPath.row]
-        cell.textLabel?.text = flower.name
+    func collectionView(_ collectionView: UICollectionView, cellForItemAt indexPath: IndexPath) -> UICollectionViewCell {
+        let cell = collectionView.dequeueReusableCell(withReuseIdentifier: FlowerCardCell.reuseIdentifier, for: indexPath) as! FlowerCardCell
+        let flower = filteredFlowers[indexPath.item]
+        cell.configure(with: flower)
         return cell
     }
     
-    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
-        tableView.deselectRow(at: indexPath, animated: true)
-        let flower = filteredFlowers[indexPath.row]
+    func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
+        let flower = filteredFlowers[indexPath.item]
         let detailsVC = FlowerDetailsViewController(flower: flower)
         navigationController?.pushViewController(detailsVC, animated: true)
     }
     
     private func filterButtonTapped() {
-        print("Filter button tapped")
+        let filterVC = FilterViewController()
+        filterVC.delegate = self
+        navigationController?.pushViewController(filterVC, animated: true)
     }
 }
+
+extension SearchViewController: FilterViewControllerDelegate {
+    func applyFilters(color: [String]) {
+        filteredFlowers = flowers.filter { flower in
+            color.isEmpty || color.contains(flower.color)
+        }
+        collectionView.reloadData()
+    }
+}
+
+
+
+
+
+
+
+
+
 
 
 

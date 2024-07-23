@@ -63,9 +63,4 @@ struct FlowerCardView: View {
     }
 }
 
-struct FlowerCardView_Previews: PreviewProvider {
-    static var previews: some View {
-        FlowerCardView(flower: Flower(id: 0, name: "Test Flower", details: "Details", lifespan: "1 week", color: "Red", length: "30cm", looksBestWith: "Lilies", picture: ""))
-    }
-}
 

@@ -22,9 +22,8 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         }
         
         UserDefaults.standard.set(["ka"], forKey: "AppleLanguages")
-             UserDefaults.standard.synchronize()
+        UserDefaults.standard.synchronize()
     }
-
 
     func sceneDidDisconnect(_ scene: UIScene) { }
 
