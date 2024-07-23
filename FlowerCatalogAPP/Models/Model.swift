@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import SwiftUI
 
 // MARK: - Flower Model
 final class Flower: Identifiable, Decodable {
@@ -44,18 +43,11 @@ final class Flower: Identifiable, Decodable {
 
 
 // MARK: - Care Tips Model
-final class FlowerCareTip: Identifiable, Decodable {
+final class CareTip: Identifiable, Decodable {
     var id: Int
     var title: String
     var tip: String
     var picture: String
-
-    init(id: Int, title: String, tip: String, picture: String) {
-        self.id = id
-        self.title = title
-        self.tip = tip
-        self.picture = picture
-    }
 }
 
 
@@ -87,6 +79,5 @@ final class Store: Identifiable, Decodable {
 struct StoreResponse: Decodable {
     var Store: [Store]
 }
-
 
 

@@ -75,13 +75,3 @@ struct RandomFlowerPickerViewControllerRepresentable: UIViewControllerRepresenta
     func updateUIViewController(_ uiViewController: RandomFlowerPickerViewController, context: Context) {}
 }
 
-struct FlowerCareTipsViewControllerRepresentable: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UINavigationController {
-        let careTipsVC = FlowerCareTipsViewController()
-        let navigationController = UINavigationController(rootViewController: careTipsVC)
-        return navigationController
-    }
-
-    func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {}
-}
-

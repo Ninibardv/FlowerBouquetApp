@@ -22,7 +22,6 @@ extension UIColor {
 }
 
 extension Color {
-    static let daisyBackgroundColor = Color("daisyColor")
     init(hex: String) {
         let scanner = Scanner(string: hex)
         scanner.scanLocation = 1
@@ -34,4 +33,3 @@ extension Color {
         self.init(red: r, green: g, blue: b)
     }
 }
-

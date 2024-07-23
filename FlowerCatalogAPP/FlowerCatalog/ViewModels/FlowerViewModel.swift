@@ -5,7 +5,6 @@
 //  Created by Nini Bardavelidze on 14.07.24.
 //
 
-import Foundation
 import SwiftUI
 import Combine
 import SimpleNetworking
@@ -15,7 +14,7 @@ final class FlowerViewModel: ObservableObject {
     @Published var flowers: [Flower] = []
     @Published var popularFlowers: [Flower] = []
     @Published var randomFlower: Flower?
-    var cancellables = Set<AnyCancellable>() // Changed from private to internal
+    private var cancellables = Set<AnyCancellable>()
     private let urlString = "https://mocki.io/v1/58abc14f-3022-4d56-8b41-656c5104c21f"
     
     init() {
@@ -40,8 +39,6 @@ final class FlowerViewModel: ObservableObject {
         randomFlower = flowers.randomElement()
     }
 }
-
-
 
 
 

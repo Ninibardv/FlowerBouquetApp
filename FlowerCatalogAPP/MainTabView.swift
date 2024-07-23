@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct MainTabView: View {
-    @StateObject private var flowerVM = FlowerViewModel()
+    @StateObject private var sflowerVM = FlowerViewModel()
     @StateObject private var shopVM = ShopsViewModel()
     @State private var selectedIndex: Int = 0
 
@@ -26,13 +26,11 @@ struct MainTabView: View {
                 }
                 .tag(1)
 
-            NavigationView {
-                FlowerPetalGameView()
-            }
-            .tabItem {
-                Label("თამაში", systemImage: "gamecontroller")
-            }
-            .tag(2)
+            FlowerPetalGameView()
+                .tabItem {
+                    Label("თამაში", systemImage: "gamecontroller")
+                }
+                .tag(2)
 
             RecommendedShopsViewControllerRepresentable()
                 .tabItem {
@@ -49,8 +47,6 @@ struct MainTabView_Previews: PreviewProvider {
         MainTabView()
     }
 }
-
-
 
 
 
