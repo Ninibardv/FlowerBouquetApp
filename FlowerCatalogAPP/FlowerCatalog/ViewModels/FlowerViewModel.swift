@@ -15,7 +15,7 @@ final class FlowerViewModel: ObservableObject {
     @Published var flowers: [Flower] = []
     @Published var popularFlowers: [Flower] = []
     @Published var randomFlower: Flower?
-    var cancellables = Set<AnyCancellable>() // Changed from private to internal
+    var cancellables = Set<AnyCancellable>() 
     private let urlString = "https://mocki.io/v1/58abc14f-3022-4d56-8b41-656c5104c21f"
     
     init() {

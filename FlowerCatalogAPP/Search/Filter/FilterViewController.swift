@@ -7,25 +7,26 @@
 
 import UIKit
 
-protocol FilterViewControllerDelegate: AnyObject {
-    func applyFilters(color: [String])
-}
-
+// MARK: - FilterViewController
 final class FilterViewController: UIViewController {
+    // MARK: - Properties
     weak var delegate: FilterViewControllerDelegate?
-    
-    private let colorOptions = ["წითელი", "ყვითელი", "იასამნისფერი", "ლურჯი", "ვარდისფერი", "თეთრი", "ნარინჯისფერი"]
+
+    private let colorOptions = ["წითელი", "ყვითელი", "იასმანისფერი", "ლურჯი", "ვარდისფერი", "თეთრი", "ნარინჯისფერი"]
     private var selectedColor = Set<String>()
     
     private let scrollView = UIScrollView()
     private let stackView = UIStackView()
     
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = .white
         setupUI()
+        setupConstraints()
     }
 
+    // MARK: - UI Setup
     private func setupUI() {
         scrollView.translatesAutoresizingMaskIntoConstraints = false
         stackView.axis = .vertical
@@ -35,20 +36,7 @@ final class FilterViewController: UIViewController {
         view.addSubview(scrollView)
         scrollView.addSubview(stackView)
         
-        NSLayoutConstraint.activate([
-            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
-            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
-            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
-            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor),
-            
-            stackView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 20),
-            stackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
-            stackView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -20),
-            stackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -20),
-            stackView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -40)
-        ])
-        
-        addFilterSection(title: "ფერებით გაფილტვრა", options: colorOptions, selectedOptions: selectedColor) { [weak self] updatedOptions in
+        addFilterSection(title: "ფერით ფილტრაცია", options: colorOptions, selectedOptions: selectedColor) { [weak self] updatedOptions in
             self?.selectedColor = updatedOptions
         }
         
@@ -58,21 +46,23 @@ final class FilterViewController: UIViewController {
         buttonStack.translatesAutoresizingMaskIntoConstraints = false
         
         let resetButton = UIButton(type: .system)
-        resetButton.setTitle("გაასუფთავე", for: .normal)
+        resetButton.setTitle("გასუფთავება", for: .normal)
         resetButton.setTitleColor(.systemPink, for: .normal)
         resetButton.layer.borderWidth = 1
         resetButton.layer.borderColor = UIColor.systemPink.cgColor
         resetButton.layer.cornerRadius = 5
+        resetButton.backgroundColor = .white
+        resetButton.titleLabel?.font = UIFont.systemFont(ofSize: 18)
         resetButton.addAction(UIAction { [weak self] _ in
             self?.resetFilters()
         }, for: .touchUpInside)
         
         let applyButton = UIButton(type: .system)
-        applyButton.setTitle("გაფილტვრა", for: .normal)
+        applyButton.setTitle("ფილტრაცია", for: .normal)
         applyButton.backgroundColor = .systemPink
         applyButton.setTitleColor(.white, for: .normal)
         applyButton.layer.cornerRadius = 5
-        applyButton.titleLabel?.font = UIFont.systemFont(ofSize: 20, weight: .bold)
+        applyButton.titleLabel?.font = UIFont.systemFont(ofSize: 18, weight: .bold)
         applyButton.addAction(UIAction { [weak self] _ in
             self?.applyFilters()
         }, for: .touchUpInside)
@@ -83,11 +73,38 @@ final class FilterViewController: UIViewController {
         stackView.addArrangedSubview(buttonStack)
         
         NSLayoutConstraint.activate([
-            resetButton.widthAnchor.constraint(equalTo: applyButton.widthAnchor, multiplier: 0.6),
-            applyButton.heightAnchor.constraint(equalToConstant: 50) 
+            resetButton.widthAnchor.constraint(equalTo: applyButton.widthAnchor, multiplier: 0.6), 
+            applyButton.heightAnchor.constraint(equalToConstant: 50),
+            resetButton.heightAnchor.constraint(equalToConstant: 50)
+        ])
+    }
+
+    // MARK: - Constraints Setup
+    private func setupConstraints() {
+        setupScrollViewConstraints()
+        setupStackViewConstraints()
+    }
+    
+    private func setupScrollViewConstraints() {
+        NSLayoutConstraint.activate([
+            scrollView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
+            scrollView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
+            scrollView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
+            scrollView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
     
+    private func setupStackViewConstraints() {
+        NSLayoutConstraint.activate([
+            stackView.topAnchor.constraint(equalTo: scrollView.topAnchor, constant: 20),
+            stackView.leadingAnchor.constraint(equalTo: scrollView.leadingAnchor, constant: 20),
+            stackView.trailingAnchor.constraint(equalTo: scrollView.trailingAnchor, constant: -20),
+            stackView.bottomAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: -20),
+            stackView.widthAnchor.constraint(equalTo: scrollView.widthAnchor, constant: -40)
+        ])
+    }
+    
+    // MARK: - Helper Methods
     private func addFilterSection(title: String, options: [String], selectedOptions: Set<String>, updateSelectedOptions: @escaping (Set<String>) -> Void) {
         let label = UILabel()
         label.text = title
@@ -105,12 +122,17 @@ final class FilterViewController: UIViewController {
             button.layer.borderWidth = 1
             button.layer.borderColor = UIColor.lightGray.cgColor
             button.layer.cornerRadius = 5
-            button.backgroundColor = selectedOptions.contains(option) ? .systemBlue : .white
+            button.backgroundColor = selectedOptions.contains(option) ? .systemPink : .white
             button.setTitleColor(selectedOptions.contains(option) ? .white : .black, for: .normal)
             button.addAction(UIAction { [weak self] _ in
-                var updatedOptions = selectedOptions
-                self?.toggleOption(option, selectedOptions: &updatedOptions, button: button)
-                updateSelectedOptions(updatedOptions)
+                guard let self = self else { return }
+                if self.selectedColor.contains(option) {
+                    self.selectedColor.remove(option)
+                } else {
+                    self.selectedColor.insert(option)
+                }
+                updateSelectedOptions(self.selectedColor)
+                self.updateButtonAppearance(button, isSelected: self.selectedColor.contains(option))
             }, for: .touchUpInside)
             buttonStack.addArrangedSubview(button)
         }
@@ -119,16 +141,9 @@ final class FilterViewController: UIViewController {
         stackView.addArrangedSubview(buttonStack)
     }
     
-    private func toggleOption(_ option: String, selectedOptions: inout Set<String>, button: UIButton) {
-        if selectedOptions.contains(option) {
-            selectedOptions.remove(option)
-            button.backgroundColor = .white
-            button.setTitleColor(.black, for: .normal)
-        } else {
-            selectedOptions.insert(option)
-            button.backgroundColor = .systemBlue
-            button.setTitleColor(.white, for: .normal)
-        }
+    private func updateButtonAppearance(_ button: UIButton, isSelected: Bool) {
+        button.backgroundColor = isSelected ? .systemPink : .white
+        button.setTitleColor(isSelected ? .white : .black, for: .normal)
     }
     
     private func resetFilters() {
@@ -149,6 +164,11 @@ final class FilterViewController: UIViewController {
         navigationController?.popViewController(animated: true)
     }
 }
+
+
+
+
+
 
 
 

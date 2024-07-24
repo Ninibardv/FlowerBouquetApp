@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// MARK: - SectionHeaderView
 struct SectionHeaderView: View {
     let title: String
     let action: () -> Void
@@ -26,6 +27,7 @@ struct SectionHeaderView: View {
     }
 }
 
+// MARK: - PopularSectionHeaderView
 struct PopularSectionHeaderView: View {
     var title: String
 
@@ -43,5 +45,6 @@ struct PopularSectionHeaderView: View {
         .padding(.horizontal)
     }
 }
+
 
 

@@ -18,6 +18,11 @@
 		3C94747E2C4C6B1E00204F05 /* PopularPageCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C94747D2C4C6B1E00204F05 /* PopularPageCell.swift */; };
 		3C9474822C4C6B3F00204F05 /* PopularViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9474812C4C6B3F00204F05 /* PopularViewController.swift */; };
 		3C9474842C4C716600204F05 /* FlowerDetailsViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9474832C4C716600204F05 /* FlowerDetailsViewController.swift */; };
+		3CA102C62C5173B100083F59 /* SearchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA102C52C5173B100083F59 /* SearchView.swift */; };
+		3CA102C82C5173CB00083F59 /* SearchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA102C72C5173CB00083F59 /* SearchViewModel.swift */; };
+		3CA102CA2C5179EE00083F59 /* FilterViewControllerDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA102C92C5179EE00083F59 /* FilterViewControllerDelegate.swift */; };
+		3CA102CC2C517E6C00083F59 /* FlowerDetailsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA102CB2C517E6C00083F59 /* FlowerDetailsViewModel.swift */; };
+		3CA102CE2C517FFC00083F59 /* FlowerDetailsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA102CD2C517FFC00083F59 /* FlowerDetailsView.swift */; };
 		3CA368502C42FE06001EB363 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA3684F2C42FE06001EB363 /* AppDelegate.swift */; };
 		3CA368522C42FE06001EB363 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CA368512C42FE06001EB363 /* SceneDelegate.swift */; };
 		3CA368592C42FE08001EB363 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 3CA368582C42FE08001EB363 /* Assets.xcassets */; };
@@ -42,6 +47,8 @@
 		3CE53B3E2C46ACA2003894DE /* RandomFlowerPickerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE53B3D2C46ACA2003894DE /* RandomFlowerPickerViewController.swift */; };
 		3CE53EC42C4EE721008CF576 /* RandomFlowerPickerCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE53EC32C4EE721008CF576 /* RandomFlowerPickerCell.swift */; };
 		3CE53ECA2C4F157D008CF576 /* CombineButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CE53EC92C4F157D008CF576 /* CombineButton.swift */; };
+		3CECFEF72C513D25002E8A94 /* FIlterView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CECFEF62C513D25002E8A94 /* FIlterView.swift */; };
+		3CECFEF92C513D92002E8A94 /* HomeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CECFEF82C513D92002E8A94 /* HomeViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -56,6 +63,11 @@
 		3C94747D2C4C6B1E00204F05 /* PopularPageCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopularPageCell.swift; sourceTree = "<group>"; };
 		3C9474812C4C6B3F00204F05 /* PopularViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PopularViewController.swift; sourceTree = "<group>"; };
 		3C9474832C4C716600204F05 /* FlowerDetailsViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerDetailsViewController.swift; sourceTree = "<group>"; };
+		3CA102C52C5173B100083F59 /* SearchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchView.swift; sourceTree = "<group>"; };
+		3CA102C72C5173CB00083F59 /* SearchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchViewModel.swift; sourceTree = "<group>"; };
+		3CA102C92C5179EE00083F59 /* FilterViewControllerDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FilterViewControllerDelegate.swift; sourceTree = "<group>"; };
+		3CA102CB2C517E6C00083F59 /* FlowerDetailsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerDetailsViewModel.swift; sourceTree = "<group>"; };
+		3CA102CD2C517FFC00083F59 /* FlowerDetailsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FlowerDetailsView.swift; sourceTree = "<group>"; };
 		3CA3684C2C42FE06001EB363 /* FlowerCatalogAPP.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = FlowerCatalogAPP.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		3CA3684F2C42FE06001EB363 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		3CA368512C42FE06001EB363 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
@@ -81,6 +93,9 @@
 		3CE53B3D2C46ACA2003894DE /* RandomFlowerPickerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomFlowerPickerViewController.swift; sourceTree = "<group>"; };
 		3CE53EC32C4EE721008CF576 /* RandomFlowerPickerCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RandomFlowerPickerCell.swift; sourceTree = "<group>"; };
 		3CE53EC92C4F157D008CF576 /* CombineButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineButton.swift; sourceTree = "<group>"; };
+		3CECFEF62C513D25002E8A94 /* FIlterView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FIlterView.swift; sourceTree = "<group>"; };
+		3CECFEF82C513D92002E8A94 /* HomeViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModel.swift; sourceTree = "<group>"; };
+		3CECFEFA2C514324002E8A94 /* sylfaen.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = sylfaen.ttf; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -98,9 +113,10 @@
 		3C0CF1582C485275001D2EAD /* Search */ = {
 			isa = PBXGroup;
 			children = (
+				3CC1C6252C50D94E00AD618A /* Filter */,
 				3C0CF1592C485282001D2EAD /* SearchViewController.swift */,
-				3C2A71AC2C4FCD720080E8A4 /* FilterViewController.swift */,
-				3C03EDF42C50151400EEAE27 /* FilterViewModel.swift */,
+				3CA102C52C5173B100083F59 /* SearchView.swift */,
+				3CA102C72C5173CB00083F59 /* SearchViewModel.swift */,
 			);
 			path = Search;
 			sourceTree = "<group>";
@@ -124,13 +140,9 @@
 		3CA3684E2C42FE06001EB363 /* FlowerCatalogAPP */ = {
 			isa = PBXGroup;
 			children = (
-				3CA3684F2C42FE06001EB363 /* AppDelegate.swift */,
-				3CA368512C42FE06001EB363 /* SceneDelegate.swift */,
-				3C8650FB2C45BC3C004E85C2 /* Extention.swift */,
-				3C9474792C4C06B900204F05 /* UIViewControllerRepresentable.swift */,
-				3CA368982C43C90A001EB363 /* MainTabView.swift */,
-				3C0CF1582C485275001D2EAD /* Search */,
+				3CECFEF42C513CE0002E8A94 /* App */,
 				3CA3687F2C430AA9001EB363 /* HomePage */,
+				3C0CF1582C485275001D2EAD /* Search */,
 				3CA368892C430D50001EB363 /* FlowerCatalog */,
 				3CA368882C430D46001EB363 /* FlowerDetails */,
 				3CA3688B2C430D83001EB363 /* CareTips */,
@@ -158,6 +170,7 @@
 			isa = PBXGroup;
 			children = (
 				3CA368B02C4409BC001EB363 /* HomeView.swift */,
+				3CECFEF82C513D92002E8A94 /* HomeViewModel.swift */,
 				3CA368B62C440B0C001EB363 /* SectionHeaderView.swift */,
 				3CA368A42C43CF27001EB363 /* CardViews */,
 			);
@@ -177,6 +190,8 @@
 			isa = PBXGroup;
 			children = (
 				3C9474832C4C716600204F05 /* FlowerDetailsViewController.swift */,
+				3CA102CB2C517E6C00083F59 /* FlowerDetailsViewModel.swift */,
+				3CA102CD2C517FFC00083F59 /* FlowerDetailsView.swift */,
 			);
 			path = FlowerDetails;
 			sourceTree = "<group>";
@@ -265,6 +280,30 @@
 			path = ViewModels;
 			sourceTree = "<group>";
 		};
+		3CC1C6252C50D94E00AD618A /* Filter */ = {
+			isa = PBXGroup;
+			children = (
+				3C2A71AC2C4FCD720080E8A4 /* FilterViewController.swift */,
+				3C03EDF42C50151400EEAE27 /* FilterViewModel.swift */,
+				3CECFEF62C513D25002E8A94 /* FIlterView.swift */,
+				3CA102C92C5179EE00083F59 /* FilterViewControllerDelegate.swift */,
+			);
+			path = Filter;
+			sourceTree = "<group>";
+		};
+		3CECFEF42C513CE0002E8A94 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				3CA3684F2C42FE06001EB363 /* AppDelegate.swift */,
+				3CA368512C42FE06001EB363 /* SceneDelegate.swift */,
+				3C8650FB2C45BC3C004E85C2 /* Extention.swift */,
+				3C9474792C4C06B900204F05 /* UIViewControllerRepresentable.swift */,
+				3CA368982C43C90A001EB363 /* MainTabView.swift */,
+				3CECFEFA2C514324002E8A94 /* sylfaen.ttf */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 /* End PBXGroup section */
 
 /* Begin PBXNativeTarget section */
@@ -341,9 +380,12 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				3CECFEF72C513D25002E8A94 /* FIlterView.swift in Sources */,
 				3CA368B72C440B0C001EB363 /* SectionHeaderView.swift in Sources */,
+				3CA102CE2C517FFC00083F59 /* FlowerDetailsView.swift in Sources */,
 				3CA368992C43C90A001EB363 /* MainTabView.swift in Sources */,
 				3CA368A92C4408E9001EB363 /* FlowerViewModel.swift in Sources */,
+				3CA102C82C5173CB00083F59 /* SearchViewModel.swift in Sources */,
 				3CA368502C42FE06001EB363 /* AppDelegate.swift in Sources */,
 				3C0CF15A2C485282001D2EAD /* SearchViewController.swift in Sources */,
 				3CA368AF2C440932001EB363 /* ShopsViewModel.swift in Sources */,
@@ -355,6 +397,7 @@
 				3CA368B12C4409BC001EB363 /* HomeView.swift in Sources */,
 				3C94747E2C4C6B1E00204F05 /* PopularPageCell.swift in Sources */,
 				3C9474842C4C716600204F05 /* FlowerDetailsViewController.swift in Sources */,
+				3CA102CC2C517E6C00083F59 /* FlowerDetailsViewModel.swift in Sources */,
 				3CA368BB2C440B5D001EB363 /* FlowerPetalGameView.swift in Sources */,
 				3C94747C2C4C599000204F05 /* RecommendedShopsViewController.swift in Sources */,
 				3CA368CC2C441EE9001EB363 /* FlowerCatalogViewController.swift in Sources */,
@@ -362,15 +405,18 @@
 				3CA368C32C440C59001EB363 /* RecommendedShopsCardView.swift in Sources */,
 				3C2A71AD2C4FCD720080E8A4 /* FilterViewController.swift in Sources */,
 				3C8650FC2C45BC3C004E85C2 /* Extention.swift in Sources */,
+				3CECFEF92C513D92002E8A94 /* HomeViewModel.swift in Sources */,
 				3CA368C12C440BC4001EB363 /* FlowerPetalGameCardView.swift in Sources */,
 				3C2A71AB2C4FC0D00080E8A4 /* FlowerPetalScene.swift in Sources */,
 				3CE53B3A2C46A809003894DE /* CustomCardView.swift in Sources */,
 				3CA368B52C440A69001EB363 /* FlowerCardView.swift in Sources */,
+				3CA102C62C5173B100083F59 /* SearchView.swift in Sources */,
 				3C9474822C4C6B3F00204F05 /* PopularViewController.swift in Sources */,
 				3C94747A2C4C06B900204F05 /* UIViewControllerRepresentable.swift in Sources */,
 				3C178C702C4F86340060CB46 /* FlowerCareTipsCell.swift in Sources */,
 				3CA368522C42FE06001EB363 /* SceneDelegate.swift in Sources */,
 				3CA368CA2C441EC1001EB363 /* FlowerCardCell.swift in Sources */,
+				3CA102CA2C5179EE00083F59 /* FilterViewControllerDelegate.swift in Sources */,
 				3CA368A62C44082D001EB363 /* Model.swift in Sources */,
 				3CE53ECA2C4F157D008CF576 /* CombineButton.swift in Sources */,
 			);

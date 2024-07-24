@@ -10,6 +10,7 @@ import UIKit
 final class FlowerCardCell: UICollectionViewCell {
     static let reuseIdentifier = "FlowerCardCell"
 
+    // MARK: - Properties
     private let imageView: UIImageView = {
         let imageView = UIImageView()
         imageView.contentMode = .scaleAspectFill
@@ -37,31 +38,14 @@ final class FlowerCardCell: UICollectionViewCell {
         return label
     }()
     
+    // MARK: - Initializers
     override init(frame: CGRect) {
         super.init(frame: frame)
         contentView.layer.cornerRadius = 8
         contentView.layer.masksToBounds = true
         
-        contentView.addSubview(imageView)
-        contentView.addSubview(nameLabel)
-        contentView.addSubview(detailsLabel)
-        
-        NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            imageView.heightAnchor.constraint(equalTo: contentView.widthAnchor),
-            
-            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 4),
-            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            
-            detailsLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
-            detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            detailsLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
-        ])
-        
+        addSubviews()
+        setupConstraints()
         addInnerShadow()
     }
     
@@ -69,12 +53,14 @@ final class FlowerCardCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - Configuration
     func configure(with flower: Flower) {
         nameLabel.text = flower.name
         detailsLabel.text = flower.details
         loadImage(from: flower.picture)
     }
 
+    // MARK: - Private Methods
     private func loadImage(from urlString: String) {
         guard let url = URL(string: urlString) else {
             imageView.image = UIImage(systemName: "photo")
@@ -111,7 +97,47 @@ final class FlowerCardCell: UICollectionViewCell {
         
         contentView.layer.addSublayer(shadowLayer)
     }
+
+    // MARK: - UI Setup
+    private func addSubviews() {
+        contentView.addSubview(imageView)
+        contentView.addSubview(nameLabel)
+        contentView.addSubview(detailsLabel)
+    }
+
+    private func setupConstraints() {
+        setupImageViewConstraints()
+        setupNameLabelConstraints()
+        setupDetailsLabelConstraints()
+    }
+
+    private func setupImageViewConstraints() {
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            imageView.heightAnchor.constraint(equalTo: contentView.widthAnchor)
+        ])
+    }
+
+    private func setupNameLabelConstraints() {
+        NSLayoutConstraint.activate([
+            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 4),
+            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8)
+        ])
+    }
+
+    private func setupDetailsLabelConstraints() {
+        NSLayoutConstraint.activate([
+            detailsLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
+            detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            detailsLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
+        ])
+    }
 }
+
 
 
 

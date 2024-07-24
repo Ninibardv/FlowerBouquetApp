@@ -13,6 +13,7 @@ struct FlowerCardView: View {
 
     var body: some View {
         VStack(alignment: .leading) {
+            // MARK: - Flower Image
             if let url = URL(string: flower.picture) {
                 AsyncImage(url: url) { phase in
                     switch phase {
@@ -42,6 +43,7 @@ struct FlowerCardView: View {
                     .cornerRadius(10)
             }
 
+            // MARK: - Flower Information
             VStack(alignment: .leading) {
                 Text(flower.name)
                     .font(.headline)
@@ -62,5 +64,4 @@ struct FlowerCardView: View {
         .padding(.vertical)
     }
 }
-
 

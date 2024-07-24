@@ -7,7 +7,7 @@
 
 import UIKit
 
-class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
+final class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITableViewDataSource {
     
     private var viewModel = FlowerCareTipsViewModel()
     private var tableView: UITableView!
@@ -20,6 +20,7 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         setupLayout()
     }
 
+    // MARK: - Setup Title Label
     private func setupTitleLabel() {
         titleLabel.text = "მოვლის ხრიკები"
         titleLabel.font = UIFont.boldSystemFont(ofSize: 24)
@@ -29,6 +30,7 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         view.addSubview(titleLabel)
     }
 
+    // MARK: - Setup Table View
     private func setupTableView() {
         tableView = UITableView()
         tableView.delegate = self
@@ -39,12 +41,22 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         view.addSubview(tableView)
     }
 
+    // MARK: - Setup Layout
     private func setupLayout() {
-        NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -50), 
-            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
-            titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
+        setupTitleLabelConstraints()
+        setupTableViewConstraints()
+    }
 
+    private func setupTitleLabelConstraints() {
+        NSLayoutConstraint.activate([
+            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -50),
+            titleLabel.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
+            titleLabel.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20)
+        ])
+    }
+
+    private func setupTableViewConstraints() {
+        NSLayoutConstraint.activate([
             tableView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 20),
             tableView.leadingAnchor.constraint(equalTo: view.leadingAnchor),
             tableView.trailingAnchor.constraint(equalTo: view.trailingAnchor),
@@ -52,6 +64,7 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         ])
     }
 
+    // MARK: - UITableViewDataSource
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
         return viewModel.flowerCareTips.count
     }
@@ -63,6 +76,7 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         return cell
     }
 
+    // MARK: - UITableViewDelegate
     func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         tableView.cellForRow(at: indexPath)?.setSelected(true, animated: true)
     }
@@ -75,6 +89,7 @@ class FlowerCareTipsViewController: UIViewController, UITableViewDelegate, UITab
         return 300
     }
 }
+
 
 
 

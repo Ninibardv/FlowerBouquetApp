@@ -8,6 +8,7 @@
 import UIKit
 
 final class PopularPageCell: UICollectionViewCell {
+    // MARK: - Properties
     static let reuseIdentifier = "PopularPageCell"
 
     private let imageView: UIImageView = {
@@ -37,38 +38,66 @@ final class PopularPageCell: UICollectionViewCell {
         return label
     }()
     
+    // MARK: - Initializers
     override init(frame: CGRect) {
         super.init(frame: frame)
         contentView.layer.cornerRadius = 8
         contentView.layer.masksToBounds = true
         
-        contentView.addSubview(imageView)
-        contentView.addSubview(nameLabel)
-        contentView.addSubview(detailsLabel)
-        
-        NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            imageView.heightAnchor.constraint(equalTo: contentView.widthAnchor),
-            
-            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 4),
-            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            
-            detailsLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
-            detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            detailsLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
-        ])
-        
-        addInnerShadow()
+        setupUI()
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - UI Setup
+    private func setupUI() {
+        addSubviews()
+        setupConstraints()
+        addInnerShadow()
+    }
+
+    private func addSubviews() {
+        contentView.addSubview(imageView)
+        contentView.addSubview(nameLabel)
+        contentView.addSubview(detailsLabel)
+    }
+
+    // MARK: - Setup Constraints
+    private func setupConstraints() {
+        setupImageViewConstraints()
+        setupNameLabelConstraints()
+        setupDetailsLabelConstraints()
+    }
+
+    private func setupImageViewConstraints() {
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            imageView.heightAnchor.constraint(equalTo: contentView.widthAnchor)
+        ])
+    }
+
+    private func setupNameLabelConstraints() {
+        NSLayoutConstraint.activate([
+            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 4),
+            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8)
+        ])
+    }
+
+    private func setupDetailsLabelConstraints() {
+        NSLayoutConstraint.activate([
+            detailsLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 2),
+            detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            detailsLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -4)
+        ])
+    }
+    
+    // MARK: - Configuration
     func configure(with flower: Flower) {
         nameLabel.text = flower.name
         detailsLabel.text = flower.details
@@ -94,6 +123,7 @@ final class PopularPageCell: UICollectionViewCell {
         }.resume()
     }
 
+    // MARK: - Inner Shadow
     private func addInnerShadow() {
         let shadowLayer = CAShapeLayer()
         shadowLayer.frame = bounds
@@ -112,5 +142,6 @@ final class PopularPageCell: UICollectionViewCell {
         contentView.layer.addSublayer(shadowLayer)
     }
 }
+
 
 

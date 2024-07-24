@@ -7,12 +7,13 @@
 
 import SwiftUI
 
-// MARK: - FlowerCardView
+// MARK: - RecommendedShopsCardView
 struct RecommendedShopsCardView: View {
     var store: Store
 
     var body: some View {
         VStack(alignment: .leading) {
+            // MARK: - Store Image
             if let url = URL(string: store.picture) {
                 AsyncImage(url: url) { phase in
                     switch phase {
@@ -42,6 +43,7 @@ struct RecommendedShopsCardView: View {
                     .cornerRadius(10)
             }
 
+            // MARK: - Store Information
             VStack(alignment: .leading) {
                 Text(store.name)
                     .font(.headline)
@@ -49,7 +51,6 @@ struct RecommendedShopsCardView: View {
                     .lineLimit(1)
                     .minimumScaleFactor(1)
                     .padding(.top, 5)
-                
                 
                 Text(store.address)
                     .font(.body)
@@ -64,13 +65,6 @@ struct RecommendedShopsCardView: View {
     }
 }
 
-struct RecommendedShopsCardView_Previews: PreviewProvider {
-    static var previews: some View {
-        RecommendedShopsCardView(store: Store(id: 1, name: "Lovely Roses Flower Shop Vera", address: "თბილისი,შალვა გამბაშიძის 10", phone: "+995 598 33 86 99", picture: "https://example.com/image.jpg"))
-            .previewLayout(.sizeThatFits)
-            .padding()
-    }
-}
 
 
 

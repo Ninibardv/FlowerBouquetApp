@@ -9,6 +9,10 @@
 		<string>en</string>
 		<string>Georgian</string>
 	</array>
+	<key>UIAppFonts</key>
+	<array>
+		<string>sylfaen.ttf</string>
+	</array>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

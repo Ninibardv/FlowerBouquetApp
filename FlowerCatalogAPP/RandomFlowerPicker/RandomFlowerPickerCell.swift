@@ -8,11 +8,10 @@
 import UIKit
 
 final class RandomFlowerPickerCell: UICollectionViewCell {
+    // MARK: - Properties
     static let reuseIdentifier = "RandomFlowerPickerCell"
-
     var onButtonTapped: (() -> Void)?
     var onSeeDetailsTapped: ((Flower) -> Void)?
-
     private var flower: Flower?
 
     private let titleLabel: UILabel = {
@@ -95,6 +94,7 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         return indicator
     }()
 
+    // MARK: - Initializers
     override init(frame: CGRect) {
         super.init(frame: frame)
         setupUI()
@@ -105,7 +105,13 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
 
+    // MARK: - UI Setup
     private func setupUI() {
+        addSubviews()
+        setupConstraints()
+    }
+
+    private func addSubviews() {
         contentView.addSubview(titleLabel)
         contentView.addSubview(imageView)
         contentView.addSubview(flowerNameLabel)
@@ -114,8 +120,6 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         contentView.addSubview(button)
         contentView.addSubview(promptLabel)
         contentView.addSubview(activityIndicator)
-
-        setupConstraints()
     }
 
     private func setupButtonAction() {
@@ -130,44 +134,85 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         }, for: .touchUpInside)
     }
 
+    // MARK: - Setup Constraints
     private func setupConstraints() {
+        setupTitleLabelConstraints()
+        setupImageViewConstraints()
+        setupFlowerNameLabelConstraints()
+        setupDetailsLabelConstraints()
+        setupPromptLabelConstraints()
+        setupButtonConstraints()
+        setupSeeDetailsButtonConstraints()
+        setupActivityIndicatorConstraints()
+    }
+
+    private func setupTitleLabelConstraints() {
         NSLayoutConstraint.activate([
             titleLabel.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 20),
             titleLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
-            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            titleLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20)
+        ])
+    }
 
+    private func setupImageViewConstraints() {
+        NSLayoutConstraint.activate([
             imageView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 30),
             imageView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             imageView.widthAnchor.constraint(equalToConstant: 300),
-            imageView.heightAnchor.constraint(equalToConstant: 300),
+            imageView.heightAnchor.constraint(equalToConstant: 300)
+        ])
+    }
 
+    private func setupFlowerNameLabelConstraints() {
+        NSLayoutConstraint.activate([
             flowerNameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 30),
             flowerNameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
-            flowerNameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            flowerNameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20)
+        ])
+    }
 
+    private func setupDetailsLabelConstraints() {
+        NSLayoutConstraint.activate([
             detailsLabel.topAnchor.constraint(equalTo: flowerNameLabel.bottomAnchor, constant: 25),
             detailsLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
-            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            detailsLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20)
+        ])
+    }
 
+    private func setupPromptLabelConstraints() {
+        NSLayoutConstraint.activate([
             promptLabel.topAnchor.constraint(equalTo: detailsLabel.bottomAnchor, constant: 10),
             promptLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 20),
-            promptLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20),
+            promptLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -20)
+        ])
+    }
 
+    private func setupButtonConstraints() {
+        NSLayoutConstraint.activate([
             button.topAnchor.constraint(equalTo: promptLabel.bottomAnchor, constant: 10),
             button.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             button.widthAnchor.constraint(equalTo: contentView.widthAnchor, multiplier: 0.8),
-            button.heightAnchor.constraint(equalToConstant: 60),
+            button.heightAnchor.constraint(equalToConstant: 60)
+        ])
+    }
 
+    private func setupSeeDetailsButtonConstraints() {
+        NSLayoutConstraint.activate([
             seeDetailsButton.topAnchor.constraint(equalTo: button.bottomAnchor, constant: 5),
             seeDetailsButton.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             seeDetailsButton.widthAnchor.constraint(equalTo: contentView.widthAnchor, multiplier: 0.8),
-            seeDetailsButton.heightAnchor.constraint(equalToConstant: 60),
+            seeDetailsButton.heightAnchor.constraint(equalToConstant: 60)
+        ])
+    }
 
+    private func setupActivityIndicatorConstraints() {
+        NSLayoutConstraint.activate([
             activityIndicator.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             activityIndicator.centerYAnchor.constraint(equalTo: contentView.centerYAnchor)
         ])
     }
 
+    // MARK: - Loading Animation
     private func startLoadingAnimation() {
         activityIndicator.startAnimating()
         DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in
@@ -175,6 +220,7 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         }
     }
 
+    // MARK: - Configuration
     func configure(with flower: Flower?) {
         self.flower = flower
         if let flower = flower {
@@ -213,6 +259,7 @@ final class RandomFlowerPickerCell: UICollectionViewCell {
         }.resume()
     }
 }
+
 
 
 

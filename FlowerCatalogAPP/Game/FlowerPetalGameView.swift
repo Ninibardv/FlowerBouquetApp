@@ -19,7 +19,7 @@ struct FlowerPetalGameView: View {
             self.showTryAgainButton = true
         })
         scene.size = UIScreen.main.bounds.size
-        scene.scaleMode = .resizeFill
+        scene.scaleMode = SKSceneScaleMode.resizeFill
         return scene
     }
 
@@ -60,8 +60,6 @@ struct FlowerPetalGameView: View {
                 Text(resultText)
                     .font(.largeTitle)
                     .foregroundColor(.white)
-                    .padding(.horizontal, 20)
-                    .multilineTextAlignment(.center)
                     .padding(.bottom, 20)
 
                 Button(action: {
@@ -72,7 +70,7 @@ struct FlowerPetalGameView: View {
                         self.showTryAgainButton = true
                     })
                     newScene.size = UIScreen.main.bounds.size
-                    newScene.scaleMode = .resizeFill
+                    newScene.scaleMode = SKSceneScaleMode.resizeFill
                 }) {
                     Text("ცადე თავიდან")
                         .font(.headline)
@@ -81,7 +79,7 @@ struct FlowerPetalGameView: View {
                         .background(Color.pink)
                         .cornerRadius(10)
                 }
-                .padding(.bottom, 50)
+                .padding(.bottom, 50) 
             }
         }
         .background(Color.daisyBackgroundColor)
@@ -97,8 +95,6 @@ struct FlowerPetalGameView_Previews: PreviewProvider {
         }
     }
 }
-
-
 
 
 

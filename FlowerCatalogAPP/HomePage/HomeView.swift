@@ -7,6 +7,7 @@
 
 import SwiftUI
 
+// MARK: - HomeView
 struct HomeView: View {
     @ObservedObject var flowerVM = FlowerViewModel()
     @ObservedObject var shopVM = ShopsViewModel()
@@ -23,6 +24,7 @@ struct HomeView: View {
         NavigationView {
             ScrollView {
                 VStack(alignment: .leading) {
+                    // MARK: - Header
                     HStack {
                         Image("logo")
                             .resizable()
@@ -39,6 +41,7 @@ struct HomeView: View {
                     .padding(.horizontal)
                     Spacer().frame(height: 35)
                     
+                    // MARK: - Search Bar
                     HStack {
                         Text("იპოვე იდეალური ყვავილი შენთვის")
                             .font(.title)
@@ -54,6 +57,7 @@ struct HomeView: View {
                     .padding([.leading, .trailing, .bottom])
                     .padding(.bottom, 10)
 
+                    // MARK: - Catalog Section
                     SectionHeaderView(title: "ყვავილების კატალოგი") {
                         selectedIndex = 1
                     }
@@ -74,6 +78,7 @@ struct HomeView: View {
                         .padding(.horizontal)
                     }
 
+                    // MARK: - Flower Petal Game
                     FlowerPetalGameCardView()
                         .contentShape(Rectangle())
                         .onTapGesture {
@@ -82,6 +87,7 @@ struct HomeView: View {
                         .padding(.horizontal)
                         .padding(.vertical, 25)
 
+                    // MARK: - Popular Section
                     SectionHeaderView(title: "პოპულარული") {
                         showingPopular = true
                     }
@@ -102,6 +108,7 @@ struct HomeView: View {
                         .padding(.horizontal, 20)
                     }
 
+                    // MARK: - Care Tips and Random Picker
                     HStack {
                         CustomCardView(
                             title: "თაიგულის მოვლის ხრიკები",
@@ -117,7 +124,7 @@ struct HomeView: View {
                     .padding(.horizontal)
                     .padding(.vertical, 25)
 
-           
+                    // MARK: - Shops Section
                     SectionHeaderView(title: "მაღაზიები") {
                         selectedIndex = 3
                     }
@@ -159,11 +166,13 @@ struct HomeView: View {
     }
 }
 
+// MARK: - HomeView_Previews
 struct HomeView_Previews: PreviewProvider {
     static var previews: some View {
         MainTabView()
     }
 }
+
 
 
 

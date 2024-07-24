@@ -9,6 +9,7 @@ import UIKit
 import Combine
 
 final class RandomFlowerPickerViewController: UIViewController {
+    // MARK: - Properties
     private var flowerVM = FlowerViewModel()
     private var cancellables = Set<AnyCancellable>()
     
@@ -24,6 +25,7 @@ final class RandomFlowerPickerViewController: UIViewController {
         return collectionView
     }()
     
+    // MARK: - Lifecycle
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor(hex: "#F8E2E8")
@@ -33,6 +35,7 @@ final class RandomFlowerPickerViewController: UIViewController {
         flowerVM.fetchFlowers()
     }
     
+    // MARK: - Setup Methods
     private func setupNavigation() {
         let backButton = CombineButton(type: .system)
         backButton.setImage(UIImage(systemName: "chevron.backward"), for: .normal)
@@ -64,6 +67,7 @@ final class RandomFlowerPickerViewController: UIViewController {
             .store(in: &cancellables)
     }
     
+    // MARK: - Setup Constraints
     private func setupConstraints() {
         NSLayoutConstraint.activate([
             collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor),
@@ -74,6 +78,7 @@ final class RandomFlowerPickerViewController: UIViewController {
     }
 }
 
+// MARK: - UICollectionViewDelegate, UICollectionViewDataSource
 extension RandomFlowerPickerViewController: UICollectionViewDelegate, UICollectionViewDataSource {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return 1
@@ -86,12 +91,14 @@ extension RandomFlowerPickerViewController: UICollectionViewDelegate, UICollecti
             self?.flowerVM.pickRandomFlower()
         }
         cell.onSeeDetailsTapped = { [weak self] flower in
-            let detailVC = FlowerDetailsViewController(flower: flower)
+            let viewModel = FlowerDetailsViewModel(flower: flower)
+            let detailVC = FlowerDetailsViewController(viewModel: viewModel)
             self?.navigationController?.pushViewController(detailVC, animated: true)
         }
         return cell
     }
 }
+
 
 
 

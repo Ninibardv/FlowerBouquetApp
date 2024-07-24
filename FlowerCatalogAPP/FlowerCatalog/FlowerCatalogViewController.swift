@@ -32,7 +32,6 @@ final class FlowerCatalogViewController: UIViewController {
     }
 
     // MARK: - Setup UI
-
     private func setupUI() {
         let titleLabel = UILabel()
         titleLabel.text = "ყვავილების კატალოგი"
@@ -45,11 +44,11 @@ final class FlowerCatalogViewController: UIViewController {
         view.addSubview(collectionView)
         
         NSLayoutConstraint.activate([
-            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 10),
+            titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -20),
             titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
             titleLabel.heightAnchor.constraint(equalToConstant: 30),
             
-            collectionView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 20),
+            collectionView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 40),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
@@ -57,7 +56,6 @@ final class FlowerCatalogViewController: UIViewController {
     }
 
     // MARK: - Fetch Data
-
     private func fetchData() {
         NetworkService.shared.getData(urlString: "https://mocki.io/v1/58abc14f-3022-4d56-8b41-656c5104c21f") { [weak self] (result: Result<[Flower], Error>) in
             switch result {
@@ -74,7 +72,6 @@ final class FlowerCatalogViewController: UIViewController {
 }
 
 // MARK: - UICollectionViewDataSource, UICollectionViewDelegate
-
 extension FlowerCatalogViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return flowers.count
@@ -89,10 +86,12 @@ extension FlowerCatalogViewController: UICollectionViewDataSource, UICollectionV
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let flower = flowers[indexPath.item]
-        let detailsVC = FlowerDetailsViewController(flower: flower)
+        let viewModel = FlowerDetailsViewModel(flower: flower)
+        let detailsVC = FlowerDetailsViewController(viewModel: viewModel)
         navigationController?.pushViewController(detailsVC, animated: true)
     }
 }
+
 
 
 

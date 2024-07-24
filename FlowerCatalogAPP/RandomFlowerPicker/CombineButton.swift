@@ -8,7 +8,7 @@
 import UIKit
 import Combine
 
-class CombineButton: UIButton {
+final class CombineButton: UIButton {
     private var tapSubject = PassthroughSubject<Void, Never>()
     
     var tapPublisher: AnyPublisher<Void, Never> {

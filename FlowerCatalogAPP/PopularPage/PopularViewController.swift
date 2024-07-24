@@ -13,7 +13,7 @@ final class PopularViewController: UIViewController {
     private var cancellables = Set<AnyCancellable>()
     private let collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: 180, height: 240)
+        layout.itemSize = CGSize(width: 180, height: 260)
         layout.minimumLineSpacing = 30
         layout.minimumInteritemSpacing = 20
         let collectionView = UICollectionView(frame: .zero, collectionViewLayout: layout)
@@ -85,10 +85,12 @@ extension PopularViewController: UICollectionViewDataSource, UICollectionViewDel
 
     func collectionView(_ collectionView: UICollectionView, didSelectItemAt indexPath: IndexPath) {
         let flower = viewModel.popularFlowers[indexPath.item]
-        let detailsVC = FlowerDetailsViewController(flower: flower)
+        let viewModel = FlowerDetailsViewModel(flower: flower)
+        let detailsVC = FlowerDetailsViewController(viewModel: viewModel)
         navigationController?.pushViewController(detailsVC, animated: true)
     }
 }
+
 
 
 

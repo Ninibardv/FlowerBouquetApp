@@ -51,42 +51,33 @@ final class RecommendedShopsCell: UICollectionViewCell {
         contentView.layer.cornerRadius = 8
         contentView.layer.masksToBounds = true
         
-        contentView.addSubview(imageView)
-        contentView.addSubview(nameLabel)
-        contentView.addSubview(addressLabel)
-        contentView.addSubview(phoneLabel)
-        
-        NSLayoutConstraint.activate([
-            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
-            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
-            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
-            imageView.heightAnchor.constraint(equalToConstant: 220),
-            
-            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 8),
-            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            
-            addressLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 4),
-            addressLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            addressLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            
-            phoneLabel.topAnchor.constraint(equalTo: addressLabel.bottomAnchor, constant: 4),
-            phoneLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
-            phoneLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            phoneLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8)
-        ])
-        
-        addInnerShadow()
+        setupUI()
     }
     
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - Setup UI
+    private func setupUI() {
+        contentView.addSubview(imageView)
+        contentView.addSubview(nameLabel)
+        contentView.addSubview(addressLabel)
+        contentView.addSubview(phoneLabel)
+        
+        setupImageViewConstraints()
+        setupNameLabelConstraints()
+        setupAddressLabelConstraints()
+        setupPhoneLabelConstraints()
+        
+        addInnerShadow()
+    }
+    
+    // MARK: - Configure Cell
     func configure(with store: Store) {
         nameLabel.text = store.name
         addressLabel.text = store.address
-        phoneLabel.text = (store.phone)
+        phoneLabel.text = store.phone
         loadImage(from: store.picture)
     }
 
@@ -125,6 +116,41 @@ final class RecommendedShopsCell: UICollectionViewCell {
         shadowLayer.fillRule = .evenOdd
         
         contentView.layer.addSublayer(shadowLayer)
+    }
+
+    // MARK: - Setup Constraints
+    private func setupImageViewConstraints() {
+        NSLayoutConstraint.activate([
+            imageView.topAnchor.constraint(equalTo: contentView.topAnchor),
+            imageView.leadingAnchor.constraint(equalTo: contentView.leadingAnchor),
+            imageView.trailingAnchor.constraint(equalTo: contentView.trailingAnchor),
+            imageView.heightAnchor.constraint(equalToConstant: 220)
+        ])
+    }
+
+    private func setupNameLabelConstraints() {
+        NSLayoutConstraint.activate([
+            nameLabel.topAnchor.constraint(equalTo: imageView.bottomAnchor, constant: 8),
+            nameLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            nameLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8)
+        ])
+    }
+
+    private func setupAddressLabelConstraints() {
+        NSLayoutConstraint.activate([
+            addressLabel.topAnchor.constraint(equalTo: nameLabel.bottomAnchor, constant: 4),
+            addressLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            addressLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8)
+        ])
+    }
+
+    private func setupPhoneLabelConstraints() {
+        NSLayoutConstraint.activate([
+            phoneLabel.topAnchor.constraint(equalTo: addressLabel.bottomAnchor, constant: 4),
+            phoneLabel.leadingAnchor.constraint(equalTo: contentView.leadingAnchor, constant: 8),
+            phoneLabel.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
+            phoneLabel.bottomAnchor.constraint(equalTo: contentView.bottomAnchor, constant: -8)
+        ])
     }
 }
 

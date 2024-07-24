@@ -9,7 +9,7 @@ import UIKit
 import SimpleNetworking
 import SwiftUI
 
-class RecommendedShopsViewController: UIViewController {
+final class RecommendedShopsViewController: UIViewController {
     private var stores: [Store] = []
     private let collectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
@@ -32,6 +32,7 @@ class RecommendedShopsViewController: UIViewController {
         fetchData()
     }
 
+    // MARK: - Setup UI
     private func setupUI() {
         let titleLabel = UILabel()
         titleLabel.text = "რეკომენდირებული მაღაზიები"
@@ -43,18 +44,28 @@ class RecommendedShopsViewController: UIViewController {
         view.addSubview(titleLabel)
         view.addSubview(collectionView)
         
+        setupTitleLabelConstraints(titleLabel: titleLabel)
+        setupCollectionViewConstraints()
+    }
+
+    private func setupTitleLabelConstraints(titleLabel: UILabel) {
         NSLayoutConstraint.activate([
             titleLabel.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: -15),
             titleLabel.centerXAnchor.constraint(equalTo: view.centerXAnchor),
-            titleLabel.heightAnchor.constraint(equalToConstant: 30),
-            
-            collectionView.topAnchor.constraint(equalTo: titleLabel.bottomAnchor, constant: 40),
+            titleLabel.heightAnchor.constraint(equalToConstant: 30)
+        ])
+    }
+
+    private func setupCollectionViewConstraints() {
+        NSLayoutConstraint.activate([
+            collectionView.topAnchor.constraint(equalTo: view.safeAreaLayoutGuide.topAnchor, constant: 30),
             collectionView.leadingAnchor.constraint(equalTo: view.leadingAnchor, constant: 20),
             collectionView.trailingAnchor.constraint(equalTo: view.trailingAnchor, constant: -20),
             collectionView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
         ])
     }
 
+    // MARK: - Fetch Data
     private func fetchData() {
         NetworkService.shared.getData(urlString: "https://mocki.io/v1/caa37677-ce9f-48ef-94a3-1754b7efdf63") { [weak self] (result: Result<StoreResponse, Error>) in
             switch result {
@@ -70,6 +81,7 @@ class RecommendedShopsViewController: UIViewController {
     }
 }
 
+// MARK: - UICollectionViewDataSource, UICollectionViewDelegate
 extension RecommendedShopsViewController: UICollectionViewDataSource, UICollectionViewDelegate {
     func collectionView(_ collectionView: UICollectionView, numberOfItemsInSection section: Int) -> Int {
         return stores.count
@@ -82,4 +94,5 @@ extension RecommendedShopsViewController: UICollectionViewDataSource, UICollecti
         return cell
     }
 }
+
 

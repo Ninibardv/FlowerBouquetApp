@@ -30,7 +30,6 @@ struct RecommendedShopsViewControllerRepresentable: UIViewControllerRepresentabl
     }
 }
 
-
 struct PopularViewControllerRepresentable: UIViewControllerRepresentable {
     func makeUIViewController(context: Context) -> UINavigationController {
         let popularVC = PopularViewController()
@@ -42,12 +41,12 @@ struct PopularViewControllerRepresentable: UIViewControllerRepresentable {
     }
 }
 
-
 struct FlowerDetailsViewControllerRepresentable: UIViewControllerRepresentable {
     var flower: Flower
     
     func makeUIViewController(context: Context) -> FlowerDetailsViewController {
-        let detailsVC = FlowerDetailsViewController(flower: flower)
+        let viewModel = FlowerDetailsViewModel(flower: flower)
+        let detailsVC = FlowerDetailsViewController(viewModel: viewModel)
         return detailsVC
     }
 
@@ -55,16 +54,12 @@ struct FlowerDetailsViewControllerRepresentable: UIViewControllerRepresentable {
     }
 }
 
-
 struct SearchViewControllerRepresentable: UIViewControllerRepresentable {
-    func makeUIViewController(context: Context) -> UINavigationController {
-        let searchVC = SearchViewController()
-        let navigationController = UINavigationController(rootViewController: searchVC)
-        return navigationController
+    func makeUIViewController(context: Context) -> SearchViewController {
+        return SearchViewController()
     }
 
-    func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {
-    }
+    func updateUIViewController(_ uiViewController: SearchViewController, context: Context) {}
 }
 
 struct RandomFlowerPickerViewControllerRepresentable: UIViewControllerRepresentable {
@@ -84,4 +79,5 @@ struct FlowerCareTipsViewControllerRepresentable: UIViewControllerRepresentable 
 
     func updateUIViewController(_ uiViewController: UINavigationController, context: Context) {}
 }
+
 
