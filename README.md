@@ -1,22 +1,70 @@
-Bloom Blossom is a flower bouquet catalog app built using SwiftUI and UIKit. This app provides a delightful experience for users to explore various flower bouquets, learn about flower care, play an engaging flower petal game, and find recommended stores.
+<img src="FlowerCatalogAPP/Assets.xcassets/logo.imageset/bloom-blossom-high-resolution-logo-transparent%20(1).png" alt="Bloom Blossom logo" width="120">
 
-Main Page: Overview of the app with navigation options.
-Catalog Page: Browse and search for flowers with filters by occasion, color, name, and type.
-Detailed Flower View: In-depth information about each flower, including lifespan, color, and more.
-Random Flower Bouquet Picker: Discover random flower bouquets.
-Flower Petal Game: A fun game where daisy petals fall off as you play "should I get them flowers?" or "do it for later."
-Flower Care Tips: Helpful tips for taking care of your flowers.
-Popular Flower Bouquets: Display of popular flower bouquet recommendations.
-Store Recommendations: Find stores that offer the best flower bouquets.
+# Bloom Blossom
 
-This app follows the MVVM (Model-View-ViewModel) architecture, ensuring a clean and maintainable codebase.
+An iOS app for choosing flowers: browse a catalog, read how to care for a bouquet, get a random suggestion and find flower shops. The interface is in Georgian.
 
-Models: Represents the data layer. All models are final classes and conform to Decodable.
-Views: UI components built using SwiftUI and UIKit.
-ViewModels: Handles the business logic and data manipulation.
+It was my final project in July 2024 and combines SwiftUI and UIKit in one app.
 
-The app includes mock data for:
+> **Current state:** the flower and shop data came from a free mock API that is no longer online, so those lists are empty now. The petal game and the care tips do not need it. See [Data](#data).
 
-Flowers: Includes id, name, details, lifespan, color, length, looksBestWith, and picture.
-Care Tips: Manual configuration with pictures stored in assets.
-Stores: Includes store information with a number property.
+## Features
+
+- **Home:** previews of the catalog, popular flowers and shops, with links to every section
+- **Catalog and details:** description, color, height, lifespan and what each flower looks best with
+- **Search and filter:** search by name or description, filter by color
+- **Random bouquet picker:** suggests one flower and opens its details
+- **Petal game:** remove daisy petals one by one to decide whether to buy flowers now or later
+- **Care tips:** ten illustrated tips for keeping a bouquet fresh
+- **Shops:** recommended flower shops with an address and phone number
+
+## Technology
+
+| Part         | Tools                                                                                     |
+| ------------ | ----------------------------------------------------------------------------------------- |
+| Interface    | SwiftUI and UIKit, iOS 17.4 or newer                                                      |
+| Game         | SpriteKit                                                                                 |
+| State        | Combine                                                                                   |
+| Networking   | [SimpleNetworking](https://github.com/Ninibardv/SimpleNetworking), my small Swift package |
+| Architecture | MVVM                                                                                      |
+
+## Run
+
+Requires a Mac with Xcode 15.3 or newer.
+
+```sh
+git clone https://github.com/Ninibardv/FlowerBouquetApp.git
+cd FlowerBouquetApp
+open FlowerCatalogAPP.xcodeproj
+```
+
+Xcode downloads SimpleNetworking by itself. Choose an iPhone simulator and press Run.
+
+## Structure
+
+Everything is in `FlowerCatalogAPP/`:
+
+| Folder                                        | Content                                   |
+| --------------------------------------------- | ----------------------------------------- |
+| `App/`                                        | Start of the app, tab bar, UIKit wrappers |
+| `HomePage/`                                   | Home screen and its cards                 |
+| `FlowerCatalog/`, `FlowerDetails/`, `Search/` | Catalog, details, search and color filter |
+| `RandomFlowerPicker/`, `Game/`                | Random picker and petal game              |
+| `CareTips/`, `PopularPage/`, `Shops/`         | Care tips, popular flowers and shops      |
+| `Models/`                                     | `Flower`, `FlowerCareTip` and `Store`     |
+
+## Technical decisions
+
+- **SwiftUI and UIKit together.** The tab bar, home screen and game use SwiftUI. The other screens are UIKit view controllers, connected with `UIViewControllerRepresentable`.
+- **Networking in its own package.** One generic function loads and decodes any `Decodable` type, and the app reuses it for flowers and shops.
+- **Petal game in SpriteKit.** Each game has a random number of petals, from 18 to 22, so the answer is not known in advance.
+
+## Data
+
+The app loads flowers and shops as JSON from [mocki.io](https://mocki.io). Those addresses now return `404`. To see the lists again, host JSON in the format described in `Models/Model.swift` and replace the `mocki.io` addresses in the project.
+
+## Known limitations
+
+- Without the mock API the catalog, popular flowers, search, random picker and shops have no data, and the app does not show an error message.
+- The interface has only one language.
+- There are no automated tests.
